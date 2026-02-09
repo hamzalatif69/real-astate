@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Details - HF Real Estate Solutions</title>
+    <meta name="description" content="View detailed information about this property including images, features, location, and pricing.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Dark Mode Toggle -->
+    <button class="dark-mode-toggle" onclick="toggleDarkMode()">
+        <i class="fas fa-moon" id="darkModeIcon"></i>
+    </button>
+
+    <!-- Navigation -->
+    <nav class="navbar-blur fixed top-0 left-0 right-0 z-50 bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold text-blue-600">HF Real Estate</h1>
+                    </div>
+                    <div class="hidden md:block ml-10">
+                        <div class="flex items-baseline space-x-4">
+                            <a href="index.html" class="text-gray-500 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">Home</a>
+                            <a href="properties.html" class="text-gray-500 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">Properties</a>
+                            <a href="about.html" class="text-gray-500 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">About</a>
+                            <a href="contact.html" class="text-gray-500 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">Contact</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="login.html" class="text-gray-500 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">Login</a>
+                    <a href="register.html" class="bg-blue-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-700">Register</a>
+                    <a href="admin.html" class="bg-gray-800 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-900">Admin</a>
+                </div>
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-gray-500 hover:text-gray-900 focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="index.html" class="text-gray-500 hover:text-gray-900 block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="properties.html" class="text-gray-500 hover:text-gray-900 block px-3 py-2 rounded-md text-base font-medium">Properties</a>
+                <a href="about.html" class="text-gray-500 hover:text-gray-900 block px-3 py-2 rounded-md text-base font-medium">About</a>
+                <a href="contact.html" class="text-gray-500 hover:text-gray-900 block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+                <a href="login.html" class="text-gray-500 hover:text-gray-900 block px-3 py-2 rounded-md text-base font-medium">Login</a>
+                <a href="register.html" class="text-gray-500 hover:text-gray-900 block px-3 py-2 rounded-md text-base font-medium">Register</a>
+                <a href="admin.html" class="text-gray-500 hover:text-gray-900 block px-3 py-2 rounded-md text-base font-medium">Admin</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Property Details Section -->
+    <section class="pt-24 pb-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Breadcrumb -->
+            <nav class="mb-8">
+                <ol class="flex items-center space-x-2 text-sm">
+                    <li><a href="index.html" class="text-gray-500 hover:text-blue-600">Home</a></li>
+                    <li class="text-gray-400">/</li>
+                    <li><a href="properties.html" class="text-gray-500 hover:text-blue-600">Properties</a></li>
+                    <li class="text-gray-400">/</li>
+                    <li class="text-gray-900" id="breadcrumbTitle">Property Details</li>
+                </ol>
+            </nav>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Main Content -->
+                <div class="lg:col-span-2">
+                    <!-- Image Gallery -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden mb-8">
+                        <div class="image-gallery" id="imageGallery">
+                            <!-- Images will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Property Information -->
+                    <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+                        <h1 class="text-3xl font-bold mb-4" id="propertyTitle">Property Title</h1>
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-map-marker-alt text-blue-600 mr-2"></i>
+                            <span class="text-gray-600" id="propertyLocation">Location</span>
+                        </div>
+                        
+                        <!-- Price and Status -->
+                        <div class="flex justify-between items-center mb-6">
+                            <div>
+                                <span class="text-3xl font-bold text-blue-600" id="propertyPrice">$0</span>
+                                <span class="text-gray-600 ml-2" id="propertyStatus">Status</span>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button onclick="toggleFavorite()" class="p-2 border border-gray-300 rounded-lg hover:bg-gray-50">
+                                    <i class="far fa-heart text-gray-600" id="favoriteIcon"></i>
+                                </button>
+                                <button onclick="shareProperty()" class="p-2 border border-gray-300 rounded-lg hover:bg-gray-50">
+                                    <i class="fas fa-share-alt text-gray-600"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Property Features -->
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                            <div class="text-center p-3 bg-gray-50 rounded-lg">
+                                <i class="fas fa-bed text-blue-600 text-xl mb-2"></i>
+                                <p class="text-sm text-gray-600">Bedrooms</p>
+                                <p class="font-semibold" id="propertyBedrooms">0</p>
+                            </div>
+                            <div class="text-center p-3 bg-gray-50 rounded-lg">
+                                <i class="fas fa-bath text-blue-600 text-xl mb-2"></i>
+                                <p class="text-sm text-gray-600">Bathrooms</p>
+                                <p class="font-semibold" id="propertyBathrooms">0</p>
+                            </div>
+                            <div class="text-center p-3 bg-gray-50 rounded-lg">
+                                <i class="fas fa-ruler-combined text-blue-600 text-xl mb-2"></i>
+                                <p class="text-sm text-gray-600">Area</p>
+                                <p class="font-semibold" id="propertyArea">0 sqft</p>
+                            </div>
+                            <div class="text-center p-3 bg-gray-50 rounded-lg">
+                                <i class="fas fa-home text-blue-600 text-xl mb-2"></i>
+                                <p class="text-sm text-gray-600">Type</p>
+                                <p class="font-semibold" id="propertyType">Type</p>
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="mb-6">
+                            <h3 class="text-xl font-semibold mb-4">Description</h3>
+                            <p class="text-gray-600 leading-relaxed" id="propertyDescription">
+                                Property description will be loaded here...
+                            </p>
+                        </div>
+
+                        <!-- Features -->
+                        <div class="mb-6">
+                            <h3 class="text-xl font-semibold mb-4">Features & Amenities</h3>
+                            <div class="grid grid-cols-2 md:grid-cols-3 gap-3" id="propertyFeatures">
+                                <!-- Features will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Location Map -->
+                    <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+                        <h3 class="text-xl font-semibold mb-4">Location</h3>
+                        <div class="aspect-w-16 aspect-h-9">
+                            <iframe 
+                                id="propertyMap"
+                                src="" 
+                                width="100%" 
+                                height="400" 
+                                style="border:0;" 
+                                allowfullscreen="" 
+                                loading="lazy">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="lg:col-span-1">
+                    <!-- Inquiry Form -->
+                    <div class="bg-white rounded-lg shadow-lg p-6 mb-8 sticky top-24">
+                        <h3 class="text-xl font-semibold mb-4">Make an Inquiry</h3>
+                        <form id="inquiryForm" onsubmit="submitInquiry(event)">
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium mb-2">Your Name</label>
+                                <input type="text" id="inquiryName" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium mb-2">Your Email</label>
+                                <input type="email" id="inquiryEmail" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium mb-2">Phone Number</label>
+                                <input type="tel" id="inquiryPhone" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium mb-2">Message</label>
+                                <textarea id="inquiryMessage" rows="4" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-blue-600 text-white px-4 py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+                                Send Inquiry
+                            </button>
+                        </form>
+                        
+                        <!-- Contact Info -->
+                        <div class="mt-6 pt-6 border-t">
+                            <p class="text-sm text-gray-600 mb-4">Or contact us directly:</p>
+                            <div class="space-y-2">
+                                <a href="tel:+1234567890" class="flex items-center text-gray-600 hover:text-blue-600">
+                                    <i class="fas fa-phone mr-2"></i> +1 234 567 8900
+                                </a>
+                                <a href="mailto:info@hfrealestate.com" class="flex items-center text-gray-600 hover:text-blue-600">
+                                    <i class="fas fa-envelope mr-2"></i> info@hfrealestate.com
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Agent Info -->
+                    <div class="bg-white rounded-lg shadow-lg p-6">
+                        <h3 class="text-xl font-semibold mb-4">Listed by</h3>
+                        <div class="flex items-center mb-4">
+                            <img src="https://picsum.photos/seed/agent/60/60.jpg" alt="Agent" class="w-16 h-16 rounded-full mr-4">
+                            <div>
+                                <h4 class="font-semibold">John Smith</h4>
+                                <p class="text-sm text-gray-600">Senior Real Estate Agent</p>
+                                <div class="flex items-center mt-1">
+                                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                    <span class="text-sm text-gray-600 ml-1">4.8 (127 reviews)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <a href="tel:+1234567890" class="w-full bg-blue-600 text-white px-4 py-2 rounded-lg text-center font-semibold hover:bg-blue-700 transition block">
+                                <i class="fas fa-phone mr-2"></i> Call Agent
+                            </a>
+                            <a href="mailto:agent@hfrealestate.com" class="w-full bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-center font-semibold hover:bg-gray-300 transition block">
+                                <i class="fas fa-envelope mr-2"></i> Email Agent
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4 text-blue-400">HF Real Estate</h3>
+                    <p class="text-gray-400">Your trusted partner in finding the perfect property. Professional service, expert advice.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="index.html" class="hover:text-white">Home</a></li>
+                        <li><a href="properties.html" class="hover:text-white">Properties</a></li>
+                        <li><a href="about.html" class="hover:text-white">About Us</a></li>
+                        <li><a href="contact.html" class="hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>Property Sales</li>
+                        <li>Property Rentals</li>
+                        <li>Investment Advisory</li>
+                        <li>Property Management</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><i class="fas fa-phone mr-2"></i> +1 234 567 8900</li>
+                        <li><i class="fas fa-envelope mr-2"></i> info@hfrealestate.com</li>
+                        <li><i class="fas fa-map-marker-alt mr-2"></i> 123 Business Ave, City, State</li>
+                    </ul>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-linkedin text-xl"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 HF Real Estate Solutions. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/1234567890" target="_blank" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="js/main.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</body>
+</html>
